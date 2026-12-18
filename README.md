@@ -19,3 +19,15 @@ Reusable `.agent.md` playbooks for seven engineering roles:
 3. Try a small representative task and review what changed, which tools ran, and which checks passed.
 
 The agents use [documented Copilot tool aliases](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_tools) and do not pin a model. They guide the selected model; they do not guarantee correctness or replace verification. Check your project's versions, instructions, dependencies, and test commands before applying examples.
+
+## Validate changes
+
+The [GitHub Actions workflow](.github/workflows/validate-agents.yml) checks agent frontmatter, unique display names, built-in Copilot tool aliases, and local README links on pushes and pull requests. Run the same checks from the repository root with Python 3.12:
+
+```shell
+python -m pip install -r scripts/requirements.txt
+python -B -m unittest discover -s scripts
+python -B scripts/validate_agents.py
+```
+
+Use the [manual smoke tests](tests/smoke-tests.md) in VS Code to verify how each agent behaves on a representative task.
