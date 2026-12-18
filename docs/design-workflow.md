@@ -2,13 +2,21 @@
 
 Use this workflow when a change affects a public contract, shared data, or more than one component. For a small, well-understood fix, write the acceptance criteria yourself and start at **Implement** with the appropriate specialist.
 
-## Run in one chat
+## Run with the coordinator
 
 1. Install the [Design Workflow Coordinator](../agents/design-workflow-coordinator.agent.md), [Senior Software Architect](../agents/senior-architect.agent.md), [Review and Verification](../agents/review-verification.agent.md), and the [specialist for your stack](../README.md) in the same Copilot workspace or user scope.
 2. Select **Design Workflow Coordinator** in the VS Code **Copilot** harness. Send the goal, constraints, and relevant files. For example: “Use the design workflow to enforce a maximum page size of 100 without changing our validation error format.”
-3. Check the proposed design and numbered criteria, then explicitly approve them in the same chat. The coordinator delegates implementation and review only after approval. Check the subagent activity for the expected specialist, the scoped changes, and the independent review.
+3. Open the saved handoff at `.copilot/design-handoffs/<task-slug>.md` in the target workspace. Check the revision, design, numbered criteria, and proposed specialist. Before approval, only the handoff file should change. A revision updates that file and needs separate approval.
+4. Approve the current design in the same chat, or open a new chat in the same workspace and select **Design Workflow Coordinator** again. In the new chat, identify the file and revision when approving it. For example:
+
+   > I approve revision 1 of `.copilot/design-handoffs/page-size.md`. Implement it.
+
+   To read the saved design without starting implementation, ask the coordinator to load the file without approving it. The file is a proposal, not a record of approval or implementation progress.
+5. After approval, the coordinator invokes the implementation specialist and then the independent reviewer. Check subagent activity for both calls, the scoped changes, and the review evidence.
 
 The approval stop is an agent instruction, not a permission barrier. Keep normal Copilot tool approvals enabled. If delegation is unavailable, run the stages manually below.
+
+The coordinator uses Copilot's native `task` delegation and the installed agents' display names. It does not need the legacy Local harness's `runSubagent` tool or `agents` allowlist. Keep saved handoffs local unless you intend to share them; in other projects, ignore `.copilot/design-handoffs/` if it should stay out of version control.
 
 ## 1. Design
 
