@@ -21,7 +21,9 @@ Reusable `.agent.md` playbooks for development, architecture, and code review:
 
 The agents use [documented Copilot tool aliases](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_tools) and do not pin a model. They guide the selected model; they do not guarantee correctness or replace verification. Check your project's versions, instructions, dependencies, and test commands before applying examples.
 
-After implementation, switch to **Review and Verification** in a fresh chat. Attach the diff, acceptance criteria, and any test output you want reviewed. The reviewer reports findings and verification limits without making changes or running tests.
+## Workflows
+
+Use [Design → Implement → Review](docs/design-workflow.md) to carry the same acceptance criteria from the architect to a specialist and then to the read-only reviewer. For small fixes, start at implementation.
 
 ## Validate changes
 
