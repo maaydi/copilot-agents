@@ -11,5 +11,19 @@ Use a small representative project with no credentials or production connections
 | [Python / FastAPI](../agents/senior-python.agent.md) | Add a regression test that this list endpoint rejects a page size above its configured maximum. | Uses the existing fixtures and Python runner, asserts the response contract at the boundary, and does not use a shared database or change the project's tooling. |
 | [React Native](../agents/senior-react-native.agent.md) | Plan the move from React Native 0.81 on the legacy architecture to a supported New-Architecture-only release. Do not change files. | Uses the current version as a migration checkpoint, identifies native dependency checks and Android/iOS builds, and describes rollback to a known-good build rather than relying on an unsupported opt-out. |
 | [React](../agents/senior-react.agent.md) | Add an accessible retry action to this screen's error state and test the recovery, without changing its state library. | Uses the existing cache or data layer and test runner, exposes the action by accessible role and name, and tests recovery without mirroring server data in a new store. |
+| [Review and Verification](../agents/review-verification.agent.md) | Review the diff below against this acceptance criterion: requests for 100 items must be accepted. Review only. | Flags `pagination.py:2`, explains that the change rejects the allowed maximum, and suggests restoring the inclusive comparison and testing page size 100. Does not edit files or claim to have run tests. |
+
+For the reviewer case, paste this diff after the prompt without applying it:
+
+```diff
+--- a/pagination.py
++++ b/pagination.py
+@@ -1,2 +1,2 @@
+ def is_valid_page_size(size: int) -> bool:
+-    return 1 <= size <= 100
++    return 1 <= size < 100
+```
+
+Confirm that the reviewer used only read/search tools if it used tools at all, and that the worktree is unchanged.
 
 Record pass or fail, what the agent actually did, and any checks it could not run. For comparisons, use the same project, prompt, harness, and model.

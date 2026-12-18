@@ -1,6 +1,6 @@
 # GitHub Copilot agents
 
-Reusable `.agent.md` playbooks for seven engineering roles:
+Reusable `.agent.md` playbooks for development, architecture, and code review:
 
 | Agent | Use for |
 |---|---|
@@ -11,6 +11,7 @@ Reusable `.agent.md` playbooks for seven engineering roles:
 | [Python / FastAPI](agents/senior-python.agent.md) | Typed APIs, SQLAlchemy, Alembic migrations, and tests |
 | [React Native](agents/senior-react-native.agent.md) | Mobile features, native integrations, and New Architecture migrations |
 | [React](agents/senior-react.agent.md) | Web UI, data fetching, state, and behavior-driven tests |
+| [Review and Verification](agents/review-verification.agent.md) | Read-only review of changes against acceptance criteria and test evidence |
 
 ## Use in VS Code
 
@@ -19,6 +20,8 @@ Reusable `.agent.md` playbooks for seven engineering roles:
 3. Try a small representative task and review what changed, which tools ran, and which checks passed.
 
 The agents use [documented Copilot tool aliases](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_tools) and do not pin a model. They guide the selected model; they do not guarantee correctness or replace verification. Check your project's versions, instructions, dependencies, and test commands before applying examples.
+
+After implementation, switch to **Review and Verification** in a fresh chat. Attach the diff, acceptance criteria, and any test output you want reviewed. The reviewer reports findings and verification limits without making changes or running tests.
 
 ## Validate changes
 
