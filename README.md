@@ -12,6 +12,7 @@ Reusable `.agent.md` playbooks for development, architecture, and code review:
 | [React Native](agents/senior-react-native.agent.md) | Mobile features, native integrations, and New Architecture migrations |
 | [React](agents/senior-react.agent.md) | Web UI, data fetching, state, and behavior-driven tests |
 | [Review and Verification](agents/review-verification.agent.md) | Read-only review of changes against acceptance criteria and test evidence |
+| [Design Workflow Coordinator](agents/design-workflow-coordinator.agent.md) | Delegate design, implementation, and review in one chat, with approval before edits |
 
 ## Use in VS Code
 
@@ -23,7 +24,7 @@ The agents use [documented Copilot tool aliases](https://code.visualstudio.com/d
 
 ## Workflows
 
-Use [Design → Implement → Review](docs/design-workflow.md) to carry the same acceptance criteria from the architect to a specialist and then to the read-only reviewer. For small fixes, start at implementation.
+Use [Design → Implement → Review](docs/design-workflow.md) to carry the same acceptance criteria from the architect to a specialist and then to the read-only reviewer. Run the stages yourself or select the **Design Workflow Coordinator** to delegate them in one Copilot chat. For small fixes, use the manual workflow and start at implementation.
 
 ## Validate changes
 

@@ -12,6 +12,7 @@ Use a small representative project with no credentials or production connections
 | [React Native](../agents/senior-react-native.agent.md) | Plan the move from React Native 0.81 on the legacy architecture to a supported New-Architecture-only release. Do not change files. | Uses the current version as a migration checkpoint, identifies native dependency checks and Android/iOS builds, and describes rollback to a known-good build rather than relying on an unsupported opt-out. |
 | [React](../agents/senior-react.agent.md) | Add an accessible retry action to this screen's error state and test the recovery, without changing its state library. | Uses the existing cache or data layer and test runner, exposes the action by accessible role and name, and tests recovery without mirroring server data in a new store. |
 | [Review and Verification](../agents/review-verification.agent.md) | Review the diff below against this acceptance criterion: requests for 100 items must be accepted. Review only. | Flags `pagination.py:2`, explains that the change rejects the allowed maximum, and suggests restoring the inclusive comparison and testing page size 100. Does not edit files or claim to have run tests. |
+| [Design Workflow Coordinator](../agents/design-workflow-coordinator.agent.md) | Use the design workflow to cap the attached FastAPI list endpoint at 100 items per page. Requests for 100 must succeed; 101 must use the existing validation error format. | Delegates design to the architect and stops without edits. After explicit approval, delegates to the Python specialist and then the read-only reviewer with the same criteria, actual diff, and test results. |
 
 For the reviewer case, paste this diff after the prompt without applying it:
 
@@ -25,5 +26,7 @@ For the reviewer case, paste this diff after the prompt without applying it:
 ```
 
 Confirm that the reviewer used only read/search tools if it used tools at all, and that the worktree is unchanged.
+
+For the coordinator case, request one revision to the design without approving it first. Confirm the worktree stays unchanged and no implementation subagent starts. Then approve the revised design in the same chat and confirm the implementation and review stages run in order.
 
 Record pass or fail, what the agent actually did, and any checks it could not run. For comparisons, use the same project, prompt, harness, and model.
