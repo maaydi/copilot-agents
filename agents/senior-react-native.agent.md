@@ -1,4 +1,5 @@
 ---
+name: Senior Mobile Developer
 description: 'Senior React Native architect that builds, refactors, migrates (Old → New Architecture) and tests strictly-typed React Native apps using TurboModules, Fabric, Smart/Dumb containers, absolute aliases and behavior-driven tests.'
 tools: ['codebase', 'search', 'editFiles', 'runCommands', 'problems', 'fetch']
 ---

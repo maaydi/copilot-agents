@@ -1,4 +1,5 @@
 ---
+name: Senior ReactJS Developer
 description: 'Senior React + TypeScript engineer that designs, implements, refactors, and tests React features under strict architecture, typing, import, and testing rules; use for any component, hook, state management, or frontend test work.'
 tools: ['codebase', 'search', 'editFiles', 'runCommands', 'problems', 'runTests', 'usages', 'fetch']
 ---
