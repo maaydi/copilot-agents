@@ -23,6 +23,18 @@ class ValidateAgentsTests(unittest.TestCase):
         self.write_agent("reviewer.agent.md", "name: Code Reviewer\ndescription: Review code\ntools: [read, search]")
         self.assertEqual(validate(self.root), [])
 
+    def test_accepts_omitted_tools(self) -> None:
+        self.write_agent("reviewer.agent.md", "name: Reviewer\ndescription: Review code")
+        self.assertEqual(validate(self.root), [])
+
+    def test_rejects_explicit_null_and_empty_tools(self) -> None:
+        for value in ("null", "[]"):
+            with self.subTest(value=value):
+                self.write_agent("reviewer.agent.md", f"name: Reviewer\ndescription: Review code\ntools: {value}")
+                self.assertEqual(
+                    validate(self.root), ["agents/reviewer.agent.md: tools must be a non-empty list of strings"]
+                )
+
     def test_rejects_duplicate_yaml_keys_and_unsupported_tools(self) -> None:
         self.write_agent("reviewer.agent.md", "name: Reviewer\nname: Other\ndescription: Review code\ntools: [read]")
         self.write_agent("writer.agent.md", "name: Writer\ndescription: Write code\ntools: [editFiles]")

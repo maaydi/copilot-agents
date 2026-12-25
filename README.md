@@ -13,6 +13,7 @@ Reusable `.agent.md` playbooks for development, architecture, and code review:
 | [React](agents/senior-react.agent.md) | Web UI, data fetching, state, and behavior-driven tests |
 | [Review and Verification](agents/review-verification.agent.md) | Read-only review of changes against acceptance criteria and test evidence |
 | [Design Workflow Coordinator](agents/design-workflow-coordinator.agent.md) | Save a design, then delegate implementation and review after approval in the same or a new chat |
+| [Lead](agents/lead.agent.md) | Delegate questions and small coding tasks to local agents, then review changes before approving them |
 
 ## Use in VS Code
 
@@ -20,7 +21,7 @@ Reusable `.agent.md` playbooks for development, architecture, and code review:
 2. Select the **Copilot** harness, then pick the agent in Chat. Use **Chat: Open Customizations** to check that the agent is listed without file errors.
 3. Try a small representative task and review what changed, which tools ran, and which checks passed.
 
-The agents use [documented Copilot tool aliases](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_tools) and do not pin a model. They guide the selected model; they do not guarantee correctness or replace verification. Check your project's versions, instructions, dependencies, and test commands before applying examples.
+Agents that declare a tool list use [documented Copilot tool aliases](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_tools). Lead omits the list and requires configured `delegate_*` MCP tools for delegation. The agents do not pin a model. They guide the selected model; they do not guarantee correctness or replace verification. Check your project's versions, instructions, dependencies, and test commands before applying examples.
 
 ## Workflows
 
@@ -28,7 +29,7 @@ Use [Design → Implement → Review](docs/design-workflow.md) to carry the same
 
 ## Validate changes
 
-The [GitHub Actions workflow](.github/workflows/validate-agents.yml) checks agent frontmatter, unique display names, built-in Copilot tool aliases, and local README links on pushes and pull requests. Run the same checks from the repository root with Python 3.12:
+The [GitHub Actions workflow](.github/workflows/validate-agents.yml) checks agent frontmatter, unique display names, built-in Copilot aliases in explicitly declared tool lists, and local README links on pushes and pull requests. Run the same checks from the repository root with Python 3.12:
 
 ```shell
 python -m pip install -r scripts/requirements.txt

@@ -54,15 +54,16 @@ def validate(root: Path) -> list[str]:
         if not isinstance(description, str) or not description.strip():
             errors.append(f"{label}: description must be a non-empty string")
 
-        tools = header.get("tools")
-        if not isinstance(tools, list) or not tools or not all(isinstance(tool, str) for tool in tools):
-            errors.append(f"{label}: tools must be a non-empty list of strings")
-        else:
-            unknown = sorted(set(tools) - TOOL_ALIASES)
-            if unknown:
-                errors.append(f"{label}: unsupported Copilot tool aliases: {', '.join(unknown)}")
-            if len(set(tools)) != len(tools):
-                errors.append(f"{label}: duplicate tool aliases")
+        if "tools" in header:
+            tools = header["tools"]
+            if not isinstance(tools, list) or not tools or not all(isinstance(tool, str) for tool in tools):
+                errors.append(f"{label}: tools must be a non-empty list of strings")
+            else:
+                unknown = sorted(set(tools) - TOOL_ALIASES)
+                if unknown:
+                    errors.append(f"{label}: unsupported Copilot tool aliases: {', '.join(unknown)}")
+                if len(set(tools)) != len(tools):
+                    errors.append(f"{label}: duplicate tool aliases")
 
     readme = root / "README.md"
     try:
